@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>একটি বিশেষ ক্ষমা প্রার্থনা</title>
+    <style>
+        /* --- আপনার দেওয়া মূল সিএসএস --- */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right top, #f3e7e9, #e3eeff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; /* গুরুত্বপূর্ণ: ওভারফ্লো হাইড করা */
+            color: #333;
+        }
+
+        /* --- মূল কন্টেইনারের জন্য ট্রানজিশন যোগ করা হয়েছে --- */
+        .container {
+            text-align: center;
+            padding: 20px;
+            /* কার্ড ফেড আউট করার জন্য ট্রানজিশন */
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            z-index: 10;
+        }
+        
+        /* কার্ড ফেড আউট করার জন্য ক্লাস */
+        .container.fading-out {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        /* ... আপনার বাকি সিএসএস একই থাকবে ... */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8) translateY(-50px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .message-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 50px 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15), 0 0 0 10px rgba(255, 255, 255, 0.3);
+            max-width: 500px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle at center, rgba(255, 105, 180, 0.1) 0%, transparent 70%);
+            animation: pulseBg 10s infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes pulseBg {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff69b4; /* Hot Pink */
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        p {
+            color: #555;
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            padding: 0 15px;
+        }
+
+        #forgive-btn {
+            background-color: #ff69b4; /* Hot Pink */
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        #forgive-btn:hover {
+            background-color: #e64a9b; /* Darker Hot Pink */
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+        }
+
+        /* --- হার্ট কন্টেইনার এবং অ্যানিমেশন যা আপনার কোডে ছিলো, তা সরিয়ে ফেলা হয়েছে --- */
+        /* .heart-container, .heart, @keyframes floatUp এগুলো আর দরকার নেই */
+
+        .hidden {
+            display: none !important;
+        }
+
+
+        /* --- নতুন "লাভ পেজ" এর জন্য সিএসএস --- */
+        
+        /* এই কন্টেইনারটি পুরো স্ক্রিন দখল করবে */
+        #love-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(to right top, #fde7e9, #e3eeff); /* হালকা ব্যাকগ্রাউন্ড */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0; /* শুরুতে অদৃশ্য থাকবে */
+            pointer-events: none; /* শুরুতে ক্লিক করা যাবে না */
+            transition: opacity 1.5s ease-in-out;
+            z-index: 5;
+            overflow: hidden; /* হার্টগুলো বাইরে যাবে না */
+        }
+
+        /* "লাভ পেজ" দৃশ্যমান হলে */
+        #love-page.visible {
+            opacity: 1;
+            pointer-events: all;
+            z-index: 100; /* সবকিছুর উপরে চলে আসবে */
+        }
+
+        /* "লাভ পেজ" এর ধন্যবাদ মেসেজ */
+        #love-page h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff69b4;
+            font-size: 3.5em; /* একটু ছোট করা হলো যেন মোবাইলে ফিট হয় */
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            z-index: 101;
+            text-align: center;
+            padding: 20px;
+            animation: fadeInScale 1.5s ease-out forwards; /* লেখাটিও অ্যানিমেট হবে */
+        }
+
+        /* ভেসে ওঠা হার্টগুলোর জন্য স্টাইল */
+        .rising-heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff69b4;
+            /* অ্যানিমেশন */
+            animation: floatUpFullScreen 10s linear infinite;
+            top: 110%; /* স্ক্রিনের নিচ থেকে শুরু */
+            opacity: 0;
+        }
+
+        /* হার্ট ভেসে ওঠার অ্যানিমেশন (পুরো স্ক্রিন) */
+        @keyframes floatUpFullScreen {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1; /* ধীরে ধীরে দৃশ্যমান হবে */
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-150vh); /* স্ক্রিনের অনেক উপরে চলে যাবে */
+                opacity: 0; /* অদৃশ্য হয়ে যাবে */
+            }
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div class="container" id="message-container">
+        <div class="message-card">
+            <h1 id="message-title">ক্ষমা করে দিন, প্লিজ!</h1>
+            <p id="message-text">আমার ভুল হয়েছে, আমি জানি আমার কথায় বা আচরণে আপনি অনেক কষ্ট পেয়েছেন।🥺 আমার সবটুকু মন দিয়ে আমি দুঃখিত। আপনার কষ্ট দেখে আমিও কষ্ট পাচ্ছি। প্লিজ, আমাকে ক্ষমা করে দিন 🥹। আমি আপনার কাছে ক্ষমা চাই।🙏 আর আমার সাথে কথা বলুন প্লিজ 🥹😓</p>
+            <button id="forgive-btn"> ক্ষমা করলে এখানে চাপ দিন 😇</button>
+            </div>
+    </div>
+
+    <div id="love-page">
+        <h2>অনেক অনেক ধন্যবাদ! 🥰🥰<br>আপনি পৃথিবীর সেরা মানুষ!</h2>
+        </div>
+
+    <script>
+        const forgiveBtn = document.getElementById('forgive-btn');
+        const messageContainer = document.getElementById('message-container');
+        const lovePage = document.getElementById('love-page');
+
+        // আপনার আগের কোডের ভ্যারিয়েবলগুলো আর দরকার নেই
+        // const messageTitle = document.getElementById('message-title');
+        // const messageText = document.getElementById('message-text');
+        // const heartContainer = document.getElementById('heart-container');
+
+        forgiveBtn.addEventListener('click', function() {
+            // ১. মূল মেসেজ কার্ডটি ফেড আউট করুন
+            messageContainer.classList.add('fading-out');
+
+            // ২. "লাভ পেজ" টি দেখান (ট্রানজিশন ব্যবহার করে)
+            // কার্ডটি ফেড আউট হতে কিছু সময় লাগবে (১ সেকেন্ড), তারপর "লাভ পেজ" দেখান
+            setTimeout(() => {
+                lovePage.classList.add('visible');
+                
+                // ৩. "লাভ পেজ" দেখানোর পর হার্ট বৃষ্টি শুরু করুন
+                startLoveRain();
+            }, 1000); // ১ সেকেন্ড পর
+            
+            // আপনার আগের কোড (লেখা পরিবর্তন, হার্ট তৈরি) আর এখানে দরকার নেই
+        });
+
+        // এই ফাংশনটি অনেকগুলো হার্ট তৈরি করবে
+        function startLoveRain() {
+            // প্রতি 300 মিলিসেকেন্ডে একটি নতুন হার্ট তৈরি করুন
+            setInterval(createLoveHeart, 300);
+        }
+
+        function createLoveHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('rising-heart');
+            heart.textContent = '❤️'; // আপনি '💖', '💗' ইত্যাদিও ব্যবহার করতে পারেন
+
+            // হার্টটির র্যান্ডম পজিশন এবং সাইজ দিন
+            heart.style.left = `${Math.random() * 100}vw`; // স্ক্রিনের যেকোনো জায়গায়
+            heart.style.fontSize = `${Math.random() * 1.5 + 1}rem`; // সাইজ (1rem থেকে 2.5rem)
+            
+            // অ্যানিমেশনে র্যান্ডম ডিলে দিন
+            heart.style.animationDelay = `${Math.random() * 5}s`;
+
+            lovePage.appendChild(heart);
+
+            // হার্টটি অ্যানিমেশন শেষে ডিলিট করে দিন (পারফরম্যান্সের জন্য)
+            heart.addEventListener('animationend', () => {
+                heart.remove();
+            });
+        }
+    </script>
+</body>
+</html>
